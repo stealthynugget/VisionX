@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GCP Vision API Demo</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 20px; }
+        form { margin: 20px; }
+        .result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Google Cloud Vision API - Image Classification</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Upload & Analyze</button>
+    </form>
+
+    {% if labels %}
+    <div class="result">
+        <h2>Detected Labels:</h2>
+        <ul>
+            {% for label in labels %}
+            <li>{{ label.description }} - {{ label.score }}%</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</body>
+</html>
